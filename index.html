@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Replacement Algorithm Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">⚙️</span>
+                <h1>Page Replacement Simulator</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#simulator">Simulator</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Page Replacement Algorithm Simulator</h2>
+        </div>
+    </section>
+
+    <!-- Main Simulator Section -->
+    <section id="simulator" class="simulator-section">
+        <div class="container">
+            
+            <!-- Input Controls -->
+            <div class="controls-panel">
+                <div class="control-group">
+                    <label for="pageSequence">Page Reference String:</label>
+                    <input type="text" id="pageSequence" placeholder="e.g., 1,2,3,4,1,2,5,1,2,3,4,5" value="">
+                    <small>Enter pages separated by commas</small>
+                </div>
+
+                <div class="control-group">
+                    <label for="frameCount">Number of Frames:</label>
+                    <input type="number" id="frameCount" min="1" max="10">
+                </div>
+
+                <div class="control-group">
+                    <label for="algorithm">Select Algorithm:</label>
+                    <select id="algorithm">
+                        <option value="fifo">FIFO (First In First Out)</option>
+                        <option value="lru">LRU (Least Recently Used)</option>
+                        <option value="optimal">Optimal</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-success" onclick="runSimulation()">Run Simulation</button>
+                    <button class="btn btn-secondary" onclick="resetSimulation()">Reset</button>
+                    <button class="btn btn-info" onclick="loadExample()">Load Example</button>
+                </div>
+            </div>
+
+            <!-- Visualization Area -->
+            <div class="visualization-container">
+                <!-- Details Table -->
+                <div class="details-table-container">
+                    <h3>Result</h3>
+                    <div class="table-wrapper">
+                        <table class="details-table" id="detailsTable">
+                            <thead>
+                                <tr>
+                                    <th>Step</th>
+                                    <th>Page</th>
+                                    <th>Memory State</th>
+                                    <th>Fault</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <!-- Results will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Timeline visualization -->
+                <div class="timeline-container">
+                    <h3>Complete Timeline</h3>
+                    <div class="timeline" id="timeline">
+                        <!-- Timeline will be rendered here -->
+                    </div>
+                </div>
+
+                <div class="stats-panel">
+                    <div class="stat-card">
+                        <h3>Total References</h3>
+                        <p class="stat-value" id="totalRefs">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Page Faults</h3>
+                        <p class="stat-value" id="pageFaults">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Hit Rate</h3>
+                        <p class="stat-value" id="hitRate">0%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Fault Rate</h3>
+                        <p class="stat-value" id="faultRate">0%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <footer class="footer">
+        <div class="container">
+            <p>&nbsp;</p>
+        </div>
+    </footer>
+
+    <script src="js/algorithm.js"></script>
+    <script src="js/visualizer.js"></script>
+    <script>
+        // Comprehensive diagnostic check
+        console.log('=== Page Replacement Algorithm Simulator ===');
+        console.log('Scripts loaded at:', new Date().toLocaleTimeString());
+        
+        // Check all required elements exist
+        const requiredElements = [
+            'pageSequence', 'frameCount', 'algorithm', 
+            'tableBody', 'timeline', 
+            'totalRefs', 'pageFaults', 'hitRate', 'faultRate'
+        ];
+        
+        let missingElements = [];
+        requiredElements.forEach(id => {
+            const element = document.getElementById(id);
+            if (!element) {
+                missingElements.push(id);
+                console.error('✗ Missing element:', id);
+            } else {
+                console.log('✓ Found element:', id);
+            }
+        });
+        
+        // Check all required functions exist
+        const requiredFunctions = ['runSimulation', 'resetSimulation', 'loadExample', 'PageReplacementSimulator'];
+        requiredFunctions.forEach(func => {
+            if (typeof window[func] === 'undefined') {
+                console.error('✗ Missing function:', func);
+            } else {
+                console.log('✓ Found function:', func);
+            }
+        });
+        
+        if (missingElements.length === 0) {
+            console.log('✓ All required elements found');
+            console.log('✓ Application ready!');
+        } else {
+            console.error('✗ Missing elements:', missingElements);
+        }
+    </script>
+</body>
+</html>
